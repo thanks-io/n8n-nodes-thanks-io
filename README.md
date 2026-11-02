@@ -194,6 +194,31 @@ Tested against n8n version **2.2.1**
 - [thanks.io technical documentation](https://docs.thanks.io)
 - [thanks.io product documentation](https://help.thanks.io)
 
+## Development and releasing
+
+For maintainers of this package.
+
+```bash
+npm ci
+npm run dev       # start a local n8n with this node loaded
+npm run lint
+npm run build
+```
+
+CI (`.github/workflows/ci.yml`) lints and builds every push.
+
+To release, run `npm run release` locally. It lints, builds, asks for the
+version bump, updates `CHANGELOG.md`, commits, tags and pushes. The tag
+(`1.2.3`, no `v` prefix) triggers `.github/workflows/publish.yml`, which
+publishes to npm with a provenance attestation, as n8n requires for
+community nodes. npm authentication is either npm's trusted publishing
+(OIDC) or an `NPM_TOKEN` repository secret. The workflow's header comment
+covers the one-time setup.
+
+Published versions stay installed until each user upgrades, so a change
+that stops an older version working with the thanks.io API breaks
+installs that can't be updated for them.
+
 ## License
 
 [MIT](https://github.com/thanks-io/n8n-nodes-thanks-io/blob/main/LICENSE.md)
