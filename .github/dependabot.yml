@@ -1,0 +1,18 @@
+# Keeps the action pins in .github/workflows current. Every `uses:` is pinned
+# to a commit SHA with its release tag as a trailing comment; Dependabot
+# updates both, in one grouped PR a month.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # Wait a week before taking a new release, so a compromised one is
+    # likely caught and pulled first. Security updates are not delayed.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci(deps)"
+    groups:
+      actions:
+        patterns: ["*"]
